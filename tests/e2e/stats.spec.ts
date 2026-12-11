@@ -75,6 +75,8 @@ test('shares, updates and removes anonymous numbers', async ({ page }) => {
 	await page.goto('/');
 	await page.getByLabel('Date it was fixed').fill('2026-11-19');
 	await page.getByRole('button', { name: 'Mark as fixed' }).click();
+	// The save is async; leaving the page before it lands keeps the old numbers.
+	await expect(page.getByText('Marked as fixed on November 19, 2026.')).toBeVisible();
 	await page.goto('/share/');
 	await card.getByRole('button', { name: 'Update my shared numbers' }).click();
 	await expect(card.getByRole('status')).toHaveText('Your shared numbers were updated.');
